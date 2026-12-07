@@ -1,24 +1,23 @@
 
 package stats;
 
-import java.util.Arrays;
-
 /**
- * Represents a collection of numbers and provides
- * statistical operations.
+ * Calculates statistical metrics from a dynamic collection of integer values.
  *
  * @author Manish Kumar Yadav
  */
 public class Stats {
 
-	// Step 1.2: Encapsulate fields
+	/** Array used to store integer values. */
 	private int[] numbers;
+
+	/** Number of values currently stored in the array. */
 	private int count;
 
 	/**
-	 * Creates a Stats object with the specified capacity.
+	 * Constructs a Stats object with a specified maximum capacity.
 	 *
-	 * @param capacity maximum number of values
+	 * @param capacity the maximum number of integer values that can be stored
 	 */
 	public Stats(int capacity) {
 		numbers = new int[capacity];
@@ -26,72 +25,33 @@ public class Stats {
 	}
 
 	/**
-	 * Adds a value to the array.
+	 * Adds an integer value to the collection.
 	 *
-	 * @param value the number to add
+	 * @param value the integer value to be added
+	 * @throws IllegalStateException if the array has reached its capacity
 	 */
 	public void addValue(int value) {
+		if (count >= numbers.length) {
+			throw new IllegalStateException("Array capacity has been reached.");
+		}
+
 		numbers[count] = value;
 		count++;
 	}
 
 	/**
-	 * Returns the actual number of values added.
+	 * Returns the number of values currently stored.
 	 *
-	 * @return number of added values
+	 * @return the number of added values
 	 */
 	public int getCount() {
-		return this.count;
+		return count;
 	}
 
 	/**
-	 * Finds the highest value.
+	 * Calculates the sum of all added values.
 	 *
-	 * @return maximum value
-	 * @throws IllegalStateException if no values have been added
-	 */
-	public int getMax() {
-		if (count == 0) {
-			throw new IllegalStateException("No values have been added");
-		}
-
-		int max = numbers[0];
-
-		for (int i = 1; i < count; i++) {
-			if (numbers[i] > max) {
-				max = numbers[i];
-			}
-		}
-
-		return max;
-	}
-
-	/**
-	 * Finds the lowest value.
-	 *
-	 * @return minimum value
-	 * @throws IllegalStateException if no values have been added
-	 */
-	public int getMin() {
-		if (count == 0) {
-			throw new IllegalStateException("No values have been added");
-		}
-
-		int min = numbers[0];
-
-		for (int i = 1; i < count; i++) {
-			if (numbers[i] < min) {
-				min = numbers[i];
-			}
-		}
-
-		return min;
-	}
-
-	/**
-	 * Calculates the total of all added values.
-	 *
-	 * @return sum of all values
+	 * @return the total sum of stored values
 	 */
 	public int getTotal() {
 		int total = 0;
@@ -106,19 +66,66 @@ public class Stats {
 	/**
 	 * Calculates the average of all added values.
 	 *
-	 * @return average as a double
+	 * @return the average of stored values as a double
 	 * @throws IllegalStateException if no values have been added
 	 */
 	public double getAverage() {
 		if (count == 0) {
-			throw new IllegalStateException("No values have been added");
+			throw new IllegalStateException(
+					"No values have been added to calculate statistics."
+			);
 		}
 
-		return (double) getTotal() / count;
+		int total = getTotal();
+
+		return total / (double) count;
 	}
 
-	@Override
-	public String toString() {
-		return Arrays.toString(Arrays.copyOf(numbers, count));
+	/**
+	 * Finds the maximum value in the collection.
+	 *
+	 * @return the largest stored integer
+	 * @throws IllegalStateException if no values have been added
+	 */
+	public int getMax() {
+		if (count == 0) {
+			throw new IllegalStateException(
+					"No values have been added to calculate statistics."
+			);
+		}
+
+		int max = numbers[0];
+
+		for (int i = 1; i < count; i++) {
+			if (numbers[i] > max) {
+				max = numbers[i];
+			}
+		}
+
+		return max;
+	}
+
+	/**
+	 * Finds the minimum value in the collection.
+	 *
+	 * @return the smallest stored integer
+	 * @throws IllegalStateException if no values have been added
+	 */
+	public int getMin() {
+		if (count == 0) {
+			throw new IllegalStateException(
+					"No values have been added to calculate statistics."
+			);
+		}
+
+		int min = numbers[0];
+
+		for (int i = 1; i < count; i++) {
+			if (numbers[i] < min) {
+				min = numbers[i];
+			}
+		}
+
+		return min;
 	}
 }
